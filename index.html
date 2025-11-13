@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - 808 Club</title>
+    <!-- Carrega o Tailwind CSS para estilização --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F5EF; /* Cor de fundo da imagem */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif; /* Fonte para o "LOGIN" se assemelhar */
+            color: #FF5E20; /* Cor laranja da imagem */
+            font-size: 2.5rem; /* Ajuste para o tamanho do texto */
+            letter-spacing: 0.1em; /* Espaçamento entre letras */
+        }
+
+        .btn-primary {
+            background-color: #FF5E20; /* Laranja do botão */
+            color: white;
+            font-weight: 600; /* Semibold */
+            padding: 0.75rem 1.5rem; /* Padding */
+            border-radius: 0.75rem; /* Bordas arredondadas */
+            width: 100%;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background-color: #e6511a; /* Laranja um pouco mais escuro no hover */
+        }
+
+        .link-cancel {
+            color: #9CA3AF; /* Cinza para o link "Cancelar" */
+            font-weight: 500; /* Medium */
+            transition: color 0.2s ease-in-out;
+        }
+
+        .link-cancel:hover {
+            color: #6B7280;
+        }
+
+        .link-register {
+            color: #6AD4B1; /* Turquesa do "Cadastre-se" */
+            font-weight: 600; /* Semibold */
+            transition: color 0.2s ease-in-out;
+        }
+
+        .link-register:hover {
+            color: #4CAF92;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-bg': '#F8F5EF',
+                        'custom-orange': '#FF5E20',
+                        'custom-turq': '#6AD4B1',
+                        'custom-gray': '#9CA3AF',
+                    },
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+
+        // Função para exibir modal (substituto do alert())
+        function showMessage(title, message) {
+            const modal = document.getElementById('appModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = message;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('appModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onload = function() {
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('modalOverlay').addEventListener('click', closeModal);
+
+            document.getElementById('loginForm').addEventListener('submit', function(event) {
+                event.preventDefault(); // Impede o envio padrão do formulário
+                const email = document.getElementById('emailInput').value;
+                if (email) {
+                    showMessage('Login Iniciado', `Processando login para: ${email}. <br> Esta é uma simulação, um campo de senha seria necessário para um login real.`);
+                } else {
+                    showMessage('Atenção', 'Por favor, insira seu e-mail para continuar.');
+                }
+            });
+        };
+    </script>
+</head>
+<body>
+
+    <!-- Modal / Caixa de Mensagem --><div id="appModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div id="modalOverlay" class="absolute inset-0"></div>
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm relative z-10 p-6">
+            <h3 id="modalTitle" class="text-xl font-bold text-gray-800 mb-3">Ação!</h3>
+            <p id="modalBody" class="text-gray-600 mb-6">Esta é uma simulação de interação.</p>
+            <button id="closeModal" class="w-full bg-custom-orange text-white py-2 rounded-lg font-semibold hover:opacity-90 transition">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <!-- Container da Tela de Login --><div class="w-full max-w-sm p-8 flex flex-col items-center justify-center text-center">
+        
+        <!-- Logo --><div class="mb-10 mt-8">
+            <img 
+                src="https://placehold.co/200x100/FF5E20/F8F5EF?text=808+CLUB" 
+                alt="Logo 808 Club" 
+                class="max-w-[200px] mx-auto h-auto"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x100/FF5E20/F8F5EF?text=808+CLUB';"
+            >
+        </div>
+
+        <!-- Título LOGIN --><h1 class="logo-text font-montserrat font-bold mb-8">LOGIN</h1>
+
+        <!-- Formulário de Login --><form id="loginForm" class="w-full space-y-5">
+            <!-- Campo de E-mail --><div>
+                <input 
+                    type="email" 
+                    id="emailInput"
+                    placeholder="E-mail" 
+                    class="w-full px-5 py-3 rounded-full border-none focus:outline-none focus:ring-2 focus:ring-custom-orange text-gray-700 placeholder-gray-400"
+                    style="background-color: white;"
+                >
+            </div>
+
+            <!-- Botão Próximo --><button type="submit" class="btn-primary">
+                Próximo
+            </button>
+        </form>
+
+        <!-- Links Adicionais --><div class="mt-6 space-y-3">
+            <a href="#" onclick="showMessage('Ação Cancelar', 'Operação de login cancelada.')" class="block text-sm link-cancel">
+                Cancelar
+            </a>
+            <a href="#" onclick="showMessage('Ação Cadastre-se', 'Redirecionando para a tela de cadastro.')" class="block text-sm link-register">
+                Cadastre-se
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
